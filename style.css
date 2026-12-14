@@ -243,6 +243,8 @@ ul { list-style: none; }
 .btn-swiggy:hover { background: #E46D0B; border-color: #E46D0B; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(252, 128, 25, 0.28); }
 .btn-magicpin { background: #6D28D9; border: 1px solid #6D28D9; color: #FFFFFF; }
 .btn-magicpin:hover { background: #5B21B6; border-color: #5B21B6; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(109, 40, 217, 0.28); }
+.btn-cart { background: #F4F2ED; border: 1px solid var(--border); color: #161616; padding: 9px 14px; }
+.btn-cart:hover { background: var(--gold); border-color: var(--gold); color: #FFFFFF; }
 .btn-ghost { background: #F4F2ED; border: 1px solid transparent; color: #161616; }
 .btn-ghost:hover { background: #EAE6DC; color: #000000; }
 .btn-gold { background: var(--gold); border: 1px solid var(--gold); color: #FFFFFF; }
@@ -730,17 +732,34 @@ ul { list-style: none; }
 
 .mc-badge {
   position: absolute;
-  top: 20px; right: 20px;
-  background: rgba(176, 141, 59, 0.12);
+  top: 28px; right: 28px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.94);
   color: var(--gold-dark);
-  border: 1px solid rgba(176, 141, 59, 0.25);
+  border: 1px solid rgba(176, 141, 59, 0.35);
   border-radius: 999px;
   font-size: 9px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  padding: 4px 12px;
+  padding: 5px 12px;
   font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
+.mc-img-wrap {
+  width: 100%;
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: var(--dark3);
+}
+.mc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.menu-card:hover .mc-img { transform: scale(1.06); }
 .mc-icon { font-size: 38px; margin-bottom: 18px; display: block; }
 .mc-name {
   font-family: var(--ff-heading);
@@ -753,16 +772,21 @@ ul { list-style: none; }
 .mc-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border-soft); }
 .mc-price { font-family: var(--ff-display); font-size: 20px; font-weight: 700; color: var(--gold-dark); }
 .mc-add {
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--dark2);
-  color: var(--gold-dark);
-  font-size: 20px;
-  display: flex; align-items: center; justify-content: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex; align-items: center; justify-content: center;
   transition: var(--transition);
+  position: relative;
+  z-index: 3;
 }
-.mc-add:hover { background: var(--gold); color: #FFFFFF; border-color: var(--gold); transform: rotate(90deg); }
+.mc-add:hover { background: var(--gold-dark); border-color: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(176, 141, 59, 0.28); }
 
 .menu-cta-row {
   margin-top: 52px;
@@ -1308,6 +1332,96 @@ footer {
   margin-top: 8px;
 }
 .btn-submit:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(176, 141, 59, 0.3); }
+
+/* Cart Modal */
+.modal-box-cart { max-height: 90vh; overflow-y: auto; padding: 40px 44px; }
+.cart-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 190px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  padding-right: 4px;
+}
+.cart-empty {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 13.5px;
+  background: var(--dark2);
+  border-radius: 8px;
+}
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--dark2);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+}
+.cart-item-info { flex: 1; }
+.cart-item-name { font-family: var(--ff-heading); font-size: 16px; font-weight: 700; color: var(--white); line-height: 1.2; }
+.cart-item-price { font-size: 12px; color: var(--gold-dark); font-weight: 700; margin-top: 2px; }
+.cart-qty-controls { display: flex; align-items: center; gap: 8px; }
+.cart-qty-btn {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.cart-qty-btn:hover { background: var(--gold); color: #FFFFFF; border-color: var(--gold); }
+.cart-qty-num { font-size: 13px; font-weight: 700; min-width: 18px; text-align: center; }
+.cart-remove-btn { background: none; color: var(--muted); font-size: 14px; padding: 4px; }
+.cart-remove-btn:hover { color: #DC2626; }
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: rgba(176, 141, 59, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+}
+.cart-total-row strong { font-family: var(--ff-display); font-size: 20px; color: var(--gold-dark); }
+.cart-quick-add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.cart-quick-add .form-select { flex: 1; padding: 9px 12px; font-size: 13px; }
+.floating-cart-bar {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 989;
+  background: #141414;
+  color: #FFFFFF;
+  border: 1px solid rgba(176, 141, 59, 0.6);
+  border-radius: 999px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  transition: var(--transition);
+}
+.floating-cart-bar:hover { background: var(--gold-dark); border-color: var(--gold-dark); transform: translateX(-50%) translateY(-2px); }
+.fcb-sep { opacity: 0.45; }
+.fcb-cta { color: #E8C97A; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.1em; }
 
 /* ================================================================
    WHATSAPP FLOAT

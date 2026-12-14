@@ -8,7 +8,7 @@
   <meta property="og:title" content="The Mandi Cloud | Arabian Restaurant – Nagole, Hyderabad" />
   <meta property="og:description" content="Authentic Mandi, Al Faham & Broasted. A welcoming family restaurant on the 4th floor in Nagole, Bandlaguda, Hyderabad." />
   <title>The Mandi Cloud | Arabian Restaurant – Nagole, Hyderabad</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -57,7 +57,7 @@
   <div class="nav-right">
     <a href="https://www.swiggy.com/city/hyderabad/the-mandi-cloud-kothapet-and-dilsukhnagar-rest1175447?utm_source=GooglePlaceOrder&utm_campaign=GoogleMap&is_retargeting=true&media_source=GooglePlaceOrder" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-swiggy">Swiggy</a>
     <a href="https://magicpin.in/Hyderabad/Auto-Nagar/Restaurant/The-Mandi-Cloud/store/17676c0?rwg_token=ALcMQYa_E7dJJ8u5SJzA2_zMqrzs_BTj2rh_Aivi6DwRC6hXbp_GViCqs3pkAphBPUe7sw5HSy8YFJ68oguM6gLEmC8DyFjjYg%3D%3D&utm_source=reserve_google&tabType=delivery&utm_medium=delivery&utm_campaign=starter_integration" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-magicpin">Magicpin</a>
-    <a href="https://www.zomato.com/hyderabad/the-mandi-cloud-nagole" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">Order Online</a>
+    <button class="btn btn-sm btn-cart" id="openCartBtn" aria-label="Open Cart">🛒 <span id="cartCount">0</span></button>
     <button class="btn btn-sm btn-gold" data-open-modal>Reserve Now</button>
   </div>
 
@@ -77,7 +77,6 @@
   <div class="mobile-menu-actions">
     <a href="https://www.swiggy.com/city/hyderabad/the-mandi-cloud-kothapet-and-dilsukhnagar-rest1175447?utm_source=GooglePlaceOrder&utm_campaign=GoogleMap&is_retargeting=true&media_source=GooglePlaceOrder" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-swiggy">Swiggy</a>
     <a href="https://magicpin.in/Hyderabad/Auto-Nagar/Restaurant/The-Mandi-Cloud/store/17676c0?rwg_token=ALcMQYa_E7dJJ8u5SJzA2_zMqrzs_BTj2rh_Aivi6DwRC6hXbp_GViCqs3pkAphBPUe7sw5HSy8YFJ68oguM6gLEmC8DyFjjYg%3D%3D&utm_source=reserve_google&tabType=delivery&utm_medium=delivery&utm_campaign=starter_integration" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-magicpin">Magicpin</a>
-    <a href="https://www.zomato.com/hyderabad/the-mandi-cloud-nagole" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost">Order Online</a>
     <button class="btn btn-sm btn-gold" data-open-modal>Reserve Now</button>
   </div>
 </div>
@@ -210,31 +209,31 @@
     <div class="menu-grid">
       <div class="menu-card reveal">
         <span class="mc-badge">Bestseller</span>
-        <span class="mc-icon">🍚</span>
+        <div class="mc-img-wrap"><img src="food.jpg" alt="Full Mandi Platter" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Full Mandi Platter</div>
         <div class="mc-desc">Whole slow-cooked chicken on a bed of aromatic saffron rice with Hareesa, chutneys & rich Mandi broth — the classic signature feast.</div>
         <div class="mc-footer">
           <span class="mc-price">₹649</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Full Mandi Platter" data-price="649" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
       <div class="menu-card reveal d1">
-        <span class="mc-icon">🍗</span>
+        <div class="mc-img-wrap"><img src="dish-half-mandi.jpg" alt="Half Mandi Platter" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Half Mandi Platter</div>
         <div class="mc-desc">Half chicken Mandi with fragrant saffron rice, smoked gravy and fresh garnish — perfect for a solo indulgence or a light pair.</div>
         <div class="mc-footer">
           <span class="mc-price">₹399</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Half Mandi Platter" data-price="399" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
       <div class="menu-card reveal d2">
         <span class="mc-badge">Must Try</span>
-        <span class="mc-icon">🥩</span>
+        <div class="mc-img-wrap"><img src="dish-mutton-mandi.jpg" alt="Mutton Mandi" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Mutton Mandi</div>
         <div class="mc-desc">Tender mutton leg slow-roasted over aromatic wood smoke, served on a generous family-sized rice platter with sides and broth.</div>
         <div class="mc-footer">
           <span class="mc-price">₹849</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Mutton Mandi" data-price="849" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
     </div>
@@ -245,30 +244,30 @@
     <div class="menu-grid">
       <div class="menu-card reveal">
         <span class="mc-badge">Chef's Pick</span>
-        <span class="mc-icon">🔥</span>
+        <div class="mc-img-wrap"><img src="dish-alfaham.jpg" alt="Full Al Faham" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Full Al Faham</div>
         <div class="mc-desc">Whole chicken marinated in authentic Arabian spices and charcoal-grilled to perfection. Served with garlic sauce, pickles & khubz.</div>
         <div class="mc-footer">
           <span class="mc-price">₹549</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Full Al Faham" data-price="549" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
       <div class="menu-card reveal d1">
-        <span class="mc-icon">🍖</span>
+        <div class="mc-img-wrap"><img src="dish-half-alfaham.jpg" alt="Half Al Faham" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Half Al Faham</div>
         <div class="mc-desc">Half grilled chicken, smoky and deeply juicy, served with hummus, tangy pickles and warm freshly baked Arabic bread.</div>
         <div class="mc-footer">
           <span class="mc-price">₹319</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Half Al Faham" data-price="319" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
       <div class="menu-card reveal d2">
-        <span class="mc-icon">🥗</span>
+        <div class="mc-img-wrap"><img src="dish-alfaham-combo.jpg" alt="Al Faham Combo" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Al Faham Combo</div>
         <div class="mc-desc">Quarter Al Faham + Mandi rice + house soup + a sweet finish. The ideal balanced lunch for a satisfying afternoon meal for two.</div>
         <div class="mc-footer">
           <span class="mc-price">₹449</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Al Faham Combo" data-price="449" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
     </div>
@@ -279,30 +278,30 @@
     <div class="menu-grid">
       <div class="menu-card reveal">
         <span class="mc-badge">Crispy</span>
-        <span class="mc-icon">🍳</span>
+        <div class="mc-img-wrap"><img src="dish-broasted.jpg" alt="Broasted Chicken Full" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Broasted Chicken (Full)</div>
         <div class="mc-desc">Pressure-fried whole chicken — unbelievably crispy on the outside, incredibly juicy inside. Served with coleslaw and signature dip.</div>
         <div class="mc-footer">
           <span class="mc-price">₹529</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Broasted Chicken (Full)" data-price="529" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
       <div class="menu-card reveal d1">
-        <span class="mc-icon">🍟</span>
+        <div class="mc-img-wrap"><img src="dish-broasted-bucket.jpg" alt="Broasted Bucket 6 pcs" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Broasted Bucket (6 pcs)</div>
         <div class="mc-desc">Six pieces of golden broasted chicken with a generous portion of fries and two house dipping sauces. The ultimate family shareable.</div>
         <div class="mc-footer">
           <span class="mc-price">₹399</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Broasted Bucket (6 pcs)" data-price="399" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
       <div class="menu-card reveal d2">
-        <span class="mc-icon">🥪</span>
+        <div class="mc-img-wrap"><img src="dish-broasted-burger.jpg" alt="Broasted Burger" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Broasted Burger</div>
         <div class="mc-desc">Crispy broasted fillet in a soft brioche bun with garlic mayo, fresh lettuce, tomato and house pickles. Quick, satisfying, indulgent.</div>
         <div class="mc-footer">
           <span class="mc-price">₹189</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Broasted Burger" data-price="189" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
     </div>
@@ -312,38 +311,41 @@
   <div class="menu-panel" id="tab-extras">
     <div class="menu-grid">
       <div class="menu-card reveal">
-        <span class="mc-icon">🍲</span>
+        <div class="mc-img-wrap"><img src="dish-hareesa.jpg" alt="Hareesa" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Hareesa</div>
         <div class="mc-desc">Traditional slow-cooked wheat and meat porridge — the warm, wholesome soul of a complete Mandi dining experience.</div>
         <div class="mc-footer">
           <span class="mc-price">₹99</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Hareesa" data-price="99" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
       <div class="menu-card reveal d1">
-        <span class="mc-icon">🥣</span>
+        <div class="mc-img-wrap"><img src="dish-mandi-broth.jpg" alt="Mandi Broth Soup" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Mandi Broth Soup</div>
         <div class="mc-desc">Rich, golden cooking broth served steaming hot with a squeeze of lime and fresh herbs. Pure, comforting Arabian tradition.</div>
         <div class="mc-footer">
           <span class="mc-price">₹59</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <button type="button" class="mc-add" data-name="Mandi Broth Soup" data-price="59" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
       <div class="menu-card reveal d2">
-        <span class="mc-icon">🧃</span>
+        <div class="mc-img-wrap"><img src="dish-arabian-drinks.jpg" alt="Jallab Ayran Laban" class="mc-img" loading="lazy" /></div>
         <div class="mc-name">Jallab / Ayran / Laban</div>
         <div class="mc-desc">Traditional Arabian beverages — sweet rose Jallab, chilled Ayran yogurt drink, or refreshingly tangy Laban. All house-made.</div>
         <div class="mc-footer">
-          <span class="mc-price">From ₹79</span>
-          <button class="mc-add" title="Add to inquiry">+</button>
+          <span class="mc-price">₹79</span>
+          <button type="button" class="mc-add" data-name="Jallab / Ayran / Laban" data-price="79" title="Add to cart">+ Add to Cart</button>
         </div>
       </div>
     </div>
   </div>
 
   <div class="menu-cta-row reveal">
-    <p class="menu-note">Prices are indicative · ₹200–₹400 per person on average · Menu subject to seasonal change</p>
-    <a href="https://www.zomato.com/hyderabad/the-mandi-cloud-nagole" target="_blank" class="btn btn-md btn-ghost">View Full Menu on Zomato ↗</a>
+    <p class="menu-note">Click + on any dish to add to your order &amp; send directly to our kitchen · ₹200–₹400 per person on average</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+      <a href="https://www.swiggy.com/city/hyderabad/the-mandi-cloud-kothapet-and-dilsukhnagar-rest1175447?utm_source=GooglePlaceOrder&utm_campaign=GoogleMap&is_retargeting=true&media_source=GooglePlaceOrder" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-swiggy">Order on Swiggy ↗</a>
+      <a href="https://magicpin.in/Hyderabad/Auto-Nagar/Restaurant/The-Mandi-Cloud/store/17676c0?rwg_token=ALcMQYa_E7dJJ8u5SJzA2_zMqrzs_BTj2rh_Aivi6DwRC6hXbp_GViCqs3pkAphBPUe7sw5HSy8YFJ68oguM6gLEmC8DyFjjYg%3D%3D&utm_source=reserve_google&tabType=delivery&utm_medium=delivery&utm_campaign=starter_integration" target="_blank" rel="noopener noreferrer" class="btn btn-md btn-magicpin">Order on Magicpin ↗</a>
+    </div>
   </div>
 </section>
 
@@ -508,7 +510,7 @@
         <table class="hours-tbl">
           <tr><td>Every Day</td><td>12:00 PM – 1:30 AM</td></tr>
           <tr><td>Takeaway</td><td>Until 2:00 AM</td></tr>
-          <tr><td>Delivery</td><td>Zomato · Magicpin</td></tr>
+          <tr><td>Delivery</td><td>Swiggy · Magicpin</td></tr>
         </table>
       </div>
     </div>
@@ -519,9 +521,9 @@
     </div>
 
     <div class="delivery-row">
-      <a href="https://www.zomato.com/hyderabad/the-mandi-cloud-nagole" target="_blank" class="delivery-btn">🍽 Zomato</a>
-      <a href="https://magicpin.in/Hyderabad/Auto-Nagar/Restaurant/The-Mandi-Cloud/store/17676c0/delivery" target="_blank" class="delivery-btn">✨ Magicpin</a>
-      <a href="https://www.justdial.com/Hyderabad/The-Mandi-Cloud-Nagole/040PXX40-XX40-260328114704-K9S1_BZDET" target="_blank" class="delivery-btn">📋 Justdial</a>
+      <a href="https://www.swiggy.com/city/hyderabad/the-mandi-cloud-kothapet-and-dilsukhnagar-rest1175447?utm_source=GooglePlaceOrder&utm_campaign=GoogleMap&is_retargeting=true&media_source=GooglePlaceOrder" target="_blank" rel="noopener noreferrer" class="delivery-btn">🧡 Swiggy</a>
+      <a href="https://magicpin.in/Hyderabad/Auto-Nagar/Restaurant/The-Mandi-Cloud/store/17676c0?rwg_token=ALcMQYa_E7dJJ8u5SJzA2_zMqrzs_BTj2rh_Aivi6DwRC6hXbp_GViCqs3pkAphBPUe7sw5HSy8YFJ68oguM6gLEmC8DyFjjYg%3D%3D&utm_source=reserve_google&tabType=delivery&utm_medium=delivery&utm_campaign=starter_integration" target="_blank" rel="noopener noreferrer" class="delivery-btn">✨ Magicpin</a>
+      <a href="https://www.justdial.com/Hyderabad/The-Mandi-Cloud-Nagole/040PXX40-XX40-260328114704-K9S1_BZDET" target="_blank" rel="noopener noreferrer" class="delivery-btn">📋 Justdial</a>
     </div>
 
     <div style="margin-top:36px;">
@@ -670,7 +672,8 @@
       <ul class="footer-links">
         <li><a href="tel:+919989220503">📞 099892 20503</a></li>
         <li><a href="https://maps.google.com/?q=The+Mandi+Cloud+Nagole" target="_blank">📍 Get Directions</a></li>
-        <li><a href="https://www.zomato.com/hyderabad/the-mandi-cloud-nagole" target="_blank">🍽 Order on Zomato</a></li>
+        <li><a href="https://www.swiggy.com/city/hyderabad/the-mandi-cloud-kothapet-and-dilsukhnagar-rest1175447?utm_source=GooglePlaceOrder&utm_campaign=GoogleMap&is_retargeting=true&media_source=GooglePlaceOrder" target="_blank" rel="noopener noreferrer">🧡 Order on Swiggy</a></li>
+        <li><a href="https://magicpin.in/Hyderabad/Auto-Nagar/Restaurant/The-Mandi-Cloud/store/17676c0?rwg_token=ALcMQYa_E7dJJ8u5SJzA2_zMqrzs_BTj2rh_Aivi6DwRC6hXbp_GViCqs3pkAphBPUe7sw5HSy8YFJ68oguM6gLEmC8DyFjjYg%3D%3D&utm_source=reserve_google&tabType=delivery&utm_medium=delivery&utm_campaign=starter_integration" target="_blank" rel="noopener noreferrer">✨ Order on Magicpin</a></li>
         <li><a href="https://wa.me/919989220503" target="_blank">💬 WhatsApp Us</a></li>
       </ul>
     </div>
@@ -680,7 +683,7 @@
     <span class="footer-copy">© 2024 The Mandi Cloud Arabian Restaurant · Nagole, Hyderabad · All rights reserved.</span>
     <div class="social-row">
       <a href="https://wa.me/919989220503" target="_blank" class="social-btn" title="WhatsApp">💬</a>
-      <a href="https://www.zomato.com/hyderabad/the-mandi-cloud-nagole" target="_blank" class="social-btn" title="Zomato">🍽</a>
+      <a href="https://www.swiggy.com/city/hyderabad/the-mandi-cloud-kothapet-and-dilsukhnagar-rest1175447?utm_source=GooglePlaceOrder&utm_campaign=GoogleMap&is_retargeting=true&media_source=GooglePlaceOrder" target="_blank" rel="noopener noreferrer" class="social-btn" title="Swiggy">🧡</a>
       <a href="https://maps.google.com/?q=The+Mandi+Cloud+Nagole" target="_blank" class="social-btn" title="Google Maps">📍</a>
     </div>
   </div>
@@ -744,12 +747,83 @@
   </div>
 </div>
 
+<!-- ================================================================
+  ORDER / CART ENQUIRY MODAL
+================================================================ -->
+<div class="modal-backdrop" id="cartModal">
+  <div class="modal-box modal-box-cart">
+    <button class="modal-close" id="closeCartModal" aria-label="Close">✕</button>
+    <div class="modal-tag">Order &amp; Enquiry</div>
+    <div class="modal-title">Your Dish Selection</div>
+    <p class="modal-sub">Review your dishes and send the order enquiry directly to <strong>+91 99892 20503</strong></p>
+
+    <div id="cartItemsList" class="cart-items-list"></div>
+    <div class="cart-quick-add">
+      <select id="cartQuickSelect" class="form-select">
+        <option value="">+ Add another dish...</option>
+        <option value="Full Mandi Platter|649">Full Mandi Platter — ₹649</option>
+        <option value="Half Mandi Platter|399">Half Mandi Platter — ₹399</option>
+        <option value="Mutton Mandi|849">Mutton Mandi — ₹849</option>
+        <option value="Full Al Faham|549">Full Al Faham — ₹549</option>
+        <option value="Half Al Faham|319">Half Al Faham — ₹319</option>
+        <option value="Al Faham Combo|449">Al Faham Combo — ₹449</option>
+        <option value="Broasted Chicken (Full)|529">Broasted Chicken (Full) — ₹529</option>
+        <option value="Broasted Bucket (6 pcs)|399">Broasted Bucket (6 pcs) — ₹399</option>
+        <option value="Broasted Burger|189">Broasted Burger — ₹189</option>
+        <option value="Hareesa|99">Hareesa — ₹99</option>
+        <option value="Mandi Broth Soup|59">Mandi Broth Soup — ₹59</option>
+        <option value="Jallab / Ayran / Laban|79">Jallab / Ayran / Laban — ₹79</option>
+      </select>
+      <button type="button" class="btn btn-sm btn-gold" id="cartQuickAddBtn">Add</button>
+    </div>
+    <div class="cart-total-row">
+      <span>Estimated Total</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="cartName">Full Name</label>
+        <input id="cartName" class="form-input" type="text" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cartPhone">Phone Number</label>
+        <input id="cartPhone" class="form-input" type="tel" placeholder="+91 XXXXX XXXXX" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="cartType">Order Type</label>
+      <select id="cartType" class="form-select">
+        <option value="Dine-In">Dine-In (Pre-Order)</option>
+        <option value="Takeaway">Takeaway</option>
+        <option value="Home Delivery">Home Delivery (Nagole / Bandlaguda)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="cartNotes">Address / Special Instructions</label>
+      <textarea id="cartNotes" class="form-textarea" rows="2" placeholder="Delivery address, spice level, or extra notes..."></textarea>
+    </div>
+    <button type="button" class="btn-submit" id="sendOrderBtn">Send Order Enquiry to Restaurant Owner</button>
+    <div style="text-align:center;margin-top:12px;">
+      <button type="button" id="continueMenuBtn" style="background:none;color:var(--muted);font-size:12px;text-decoration:underline;">+ Continue Adding Dishes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Cart Bar -->
+<button type="button" id="floatingCartBar" class="floating-cart-bar" style="display:none;">
+  <span>🛒 <strong id="floatCartCount">0</strong> Items</span>
+  <span class="fcb-sep">·</span>
+  <strong id="floatCartTotal">₹0</strong>
+  <span class="fcb-cta">View Cart &amp; Order ›</span>
+</button>
+
 <!-- WhatsApp Float -->
 <a href="https://wa.me/919989220503?text=Hi!%20I%20would%20like%20to%20reserve%20a%20table%20at%20The%20Mandi%20Cloud." target="_blank" class="wa-float" title="Chat on WhatsApp">
   💬
   <span class="wa-tooltip">Chat with us</span>
 </a>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
