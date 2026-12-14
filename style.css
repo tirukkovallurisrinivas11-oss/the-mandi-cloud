@@ -184,7 +184,7 @@ ul { list-style: none; }
   background: #FFFFFF;
   box-shadow: 0 10px 36px rgba(0, 0, 0, 0.1);
 }
-.nav-left { display: flex; gap: 30px; align-items: center; }
+.nav-left { display: flex; gap: 24px; align-items: center; }
 .nav-link {
   font-size: 11px;
   font-weight: 600;
@@ -232,13 +232,17 @@ ul { list-style: none; }
   text-transform: uppercase;
 }
 
-.nav-right { display: flex; gap: 10px; justify-content: flex-end; align-items: center; }
+.nav-right { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: nowrap; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; transition: var(--transition); font-weight: 600; }
-.btn-sm { padding: 10px 22px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; transition: var(--transition); font-weight: 600; white-space: nowrap; }
+.btn-sm { padding: 9px 16px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
 .btn-md { padding: 14px 32px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
 .btn-lg { padding: 16px 40px; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; }
 
+.btn-swiggy { background: #FC8019; border: 1px solid #FC8019; color: #FFFFFF; }
+.btn-swiggy:hover { background: #E46D0B; border-color: #E46D0B; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(252, 128, 25, 0.28); }
+.btn-magicpin { background: #6D28D9; border: 1px solid #6D28D9; color: #FFFFFF; }
+.btn-magicpin:hover { background: #5B21B6; border-color: #5B21B6; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(109, 40, 217, 0.28); }
 .btn-ghost { background: #F4F2ED; border: 1px solid transparent; color: #161616; }
 .btn-ghost:hover { background: #EAE6DC; color: #000000; }
 .btn-gold { background: var(--gold); border: 1px solid var(--gold); color: #FFFFFF; }
@@ -287,7 +291,7 @@ ul { list-style: none; }
 .mobile-menu.open { transform: translateY(0); }
 .mobile-menu a { font-size: 18px; font-family: var(--ff-heading); font-weight: 600; letter-spacing: 0.08em; color: #161616; }
 .mobile-menu a:hover { color: var(--gold); }
-.mobile-menu-actions { display: flex; gap: 12px; margin-top: 8px; }
+.mobile-menu-actions { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
 
 /* ================================================================
    HERO
